@@ -1,0 +1,44 @@
+------------- Prueba Banco Finandina -------------
+
+CREATE DATABASE PrubasPeriferiaBancoFinandina
+go
+
+CREATE SCHEMA Banco_Finandina
+
+CREATE TABLE Banco_Finandina.Regions(
+Regi_id int IDENTITY(1,1) not null,
+Regi_externalId int null,
+Regi_name nvarchar(400) not null,
+Regi_description nvarchar(max) not null,
+Regi_createby int,
+Regi_cratedate DATETIME not null
+        CONSTRAINT Fecha_creacion_registro DEFAULT (GETDATE()),
+Regi_updatedate DATETIME null,
+Regi_state int not null
+        CONSTRAINT Mi_estado DEFAULT 1
+CONSTRAINT PK_Regions primary key (Regi_id)
+);
+
+
+CREATE TABLE Banco_Finandina.Departments(
+Depa_id int not null,
+Depa_name nvarchar(400) not null,
+Depa_description nvarchar(max) not null,
+Regi_id int not null,
+
+CONSTRAINT PK_Departments primary key (Depa_id),
+CONSTRAINT FK_Region_Departments
+FOREIGN KEY (Regi_id)
+REfERENCES Banco_Finandina.Regions (Regi_id)
+);
+
+-------index para no duplicados con sincronizar--------
+CREATE UNIQUE INDEX IX_PARA_EXTERNOS
+ON Banco_Finandina.Regions(Regi_externalId)
+where Regi_externalId IS not null;
+
+
+
+
+
+ 
